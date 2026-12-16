@@ -1,0 +1,16 @@
+# Secretos y configuración local: NUNCA al repo (es público)
+.env
+.env.*
+.dev.vars
+*.pem
+bridge/config.json
+bridge/cola.sqlite*
+
+# Entornos y dependencias
+bridge/.venv/
+__pycache__/
+.pytest_cache/
+cloud/node_modules/
+cloud/.wrangler/
+
+.DS_Store

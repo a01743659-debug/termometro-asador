@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="robots" content="noindex">
+<title>Editar cocción · Termómetro de asador</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="/estilo.css">
+<script src="/editar.js" defer></script>
+</head>
+<body>
+<main class="screen">
+  <header class="bar-head">
+    <a class="btn icon" href="/" aria-label="Volver a En vivo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <h1>Editar cocción</h1>
+  </header>
+
+  <p id="none" class="note" hidden>No hay cocción activa. Se abre sola al conectar una sonda al termómetro.</p>
+
+  <form id="form" class="stack" novalidate>
+    <div class="field">
+      <label for="nombre">Nombre de la cocción</label>
+      <input id="nombre" type="text" maxlength="60" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label for="obj1"><span class="swatch p1" aria-hidden="true"></span>Objetivo Sonda 1 (°C)</label>
+      <input id="obj1" type="number" inputmode="decimal" min="0" max="300" step="0.5" placeholder="Sin objetivo">
+      <div class="chips" data-for="obj1" data-p="p1">
+        <button type="button" class="chip" data-v="63">Res 63 °C</button>
+        <button type="button" class="chip" data-v="63">Cerdo 63 °C</button>
+        <button type="button" class="chip" data-v="74">Pollo 74 °C</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="obj2"><span class="swatch p2" aria-hidden="true"></span>Objetivo Sonda 2 (°C)</label>
+      <input id="obj2" type="number" inputmode="decimal" min="0" max="300" step="0.5" placeholder="Sin objetivo">
+      <div class="chips" data-for="obj2" data-p="p2">
+        <button type="button" class="chip" data-v="63">Res 63 °C</button>
+        <button type="button" class="chip" data-v="63">Cerdo 63 °C</button>
+        <button type="button" class="chip" data-v="74">Pollo 74 °C</button>
+      </div>
+      <p class="note small">Temperaturas mínimas seguras (USDA). Te avisamos 5 °C antes y al llegar. Deja vacío para no tener objetivo.</p>
+    </div>
+
+    <div class="field">
+      <label for="admin">Clave de administrador</label>
+      <input id="admin" class="secret" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" aria-describedby="err">
+      <div id="err" class="error" role="alert"></div>
+      <div id="ok" class="ok-msg" role="status"></div>
+    </div>
+
+    <button id="save" class="btn primary" type="submit">Guardar cambios</button>
+  </form>
+
+  <div id="zone" class="danger-zone">
+    <button id="end" class="btn danger" type="button">Terminar cocción</button>
+    <p class="note small">Pide confirmación. Si no la terminas, se cierra sola tras 30 min sin datos.</p>
+  </div>
+</main>
+
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">¿Terminar la cocción?</h2>
+  <p>Deja de registrar temperaturas y de mandar avisos. No se puede deshacer; una cocción nueva se abre sola la próxima vez que conectes una sonda.</p>
+  <div class="row">
+    <button id="end-yes" class="btn danger solid" type="button">Sí, terminar cocción</button>
+    <button id="end-no" class="btn" type="button">Cancelar</button>
+  </div>
+</dialog>
+</body>
+</html>

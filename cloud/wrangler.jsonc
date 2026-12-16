@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "termometro-asador",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Solo la API y las páginas con sesión pasan por el Worker; CSS/JS/íconos (sin datos) se sirven directo y no cuentan como invocación.
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/", "/editar", "/entrar", "/index.html", "/editar.html", "/entrar.html"] },
+  "d1_databases": [
+    // El id real lo pone `wrangler d1 create`; no es secreto.
+    { "binding": "DB", "database_name": "termometro-asador", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  "triggers": { "crons": ["* * * * *"] },
+  "vars": { "SESSION_VERSION": "1" }
+  // Secretos (wrangler secret put): INGEST_TOKEN, FAMILY_PASSWORD, ADMIN_KEY, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID
+}

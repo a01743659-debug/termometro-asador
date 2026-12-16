@@ -1,0 +1,126 @@
+:root {
+  --bg: #0B0B0C; --card: #151517; --line: #26262A; --line2: #34343A; --track: #2A2A2E;
+  --text: #EDEBE6; --title: #F5F3EE; --label: #D8D5CE; --soft: #B8B4AB; --muted: #A9A59C; --dim: #9A968E; --faint: #8E8A82;
+  --p1: #E8833A; --p2: #7AA7E8;
+  --ok-bg: #10261A; --ok-line: #1E4A31; --ok-text: #7FE0A8; --ok-dot: #4ADE80;
+  --warn-bg: #2E2210; --warn-line: #5A4318; --warn-text: #F6C77A;
+  --bad-bg: #2A1212; --bad-line: #5C2323; --bad-text: #FCA5A5; --bad-title: #FECACA; --bad-body: #E7B4B4; --bad-edge: #7F2D2D;
+  --num: "Space Grotesk", Inter, system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body {
+  font-family: Inter, system-ui, -apple-system, sans-serif; font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased; min-height: 100dvh;
+}
+a { color: #E8E6E1; } a:hover { color: #fff; }
+[hidden] { display: none !important; }
+.screen {
+  max-width: 480px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; gap: 18px;
+  padding: max(24px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+}
+.screen.login { padding-top: max(96px, env(safe-area-inset-top)); gap: 28px; padding-inline: 24px; }
+h1 { margin: 0; font-family: var(--num); font-weight: 600; color: var(--title); font-size: 28px; }
+h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--label); }
+.kicker { font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.sub { font-size: 14px; color: var(--muted); }
+.head { display: flex; flex-direction: column; gap: 4px; }
+.note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--faint); }
+.small { font-size: 12px; }
+
+/* estado */
+.pill { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 500; border: 1px solid; }
+.pill .dot { width: 10px; height: 10px; border-radius: 50%; }
+.pill.live { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-text); }
+.pill.live .dot { background: var(--ok-dot); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-text); }
+.pill.warn .dot { background: var(--warn-text); }
+.pill.idle { background: var(--card); border-color: var(--line2); color: var(--muted); }
+.pill.idle .dot { background: var(--faint); }
+.banner { display: flex; flex-direction: column; gap: 4px; border-radius: 14px; padding: 12px 14px; border: 1px solid; }
+.banner .t { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+.banner .b { font-size: 13px; line-height: 1.4; }
+.banner.bad { background: var(--bad-bg); border-color: var(--bad-line); }
+.banner.bad .t { color: var(--bad-title); } .banner.bad .b { color: var(--bad-body); }
+.banner.warn { background: var(--warn-bg); border-color: var(--warn-line); }
+.banner.warn .t { color: var(--warn-text); } .banner.warn .b { color: #E9D3A8; }
+
+/* sondas */
+.probes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; transition: opacity .3s; }
+.stale { opacity: .45; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card .top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600; color: var(--label); }
+.swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.swatch.p1 { background: var(--p1); } .swatch.p2 { background: var(--p2); }
+.temp { font-family: var(--num); font-size: 42px; font-weight: 600; line-height: 1; color: #fff; white-space: nowrap; }
+.temp .u { font-size: 22px; color: var(--muted); }
+.temp.none { font-size: 22px; color: var(--muted); line-height: 1.9; }
+.bar { height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; }
+.bar > div { height: 6px; width: 0; transition: width .4s; }
+.bar.p1 > div { background: var(--p1); } .bar.p2 > div { background: var(--p2); }
+.goal { font-size: 13px; color: var(--soft); line-height: 1.4; }
+.trend { font-size: 13px; color: var(--dim); min-height: 18px; }
+.tag { align-self: flex-start; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 4px 10px; border: 1px solid; }
+.tag.warn { color: var(--warn-text); background: var(--warn-bg); border-color: var(--warn-line); }
+.tag.ok { color: var(--ok-text); background: var(--ok-bg); border-color: var(--ok-line); }
+
+/* gráfica */
+.chart { gap: 10px; }
+.chart .top { align-items: baseline; }
+.chart svg { width: 100%; height: auto; display: block; }
+.legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+.legend .l1 { color: var(--p1); } .legend .l2 { color: var(--p2); }
+.empty { font-size: 14px; color: var(--faint); padding: 24px 0; text-align: center; }
+
+.foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.batt { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.batt.low { color: var(--warn-text); }
+
+/* formularios */
+form, .field { display: flex; flex-direction: column; gap: 8px; }
+form.stack { gap: 16px; }
+label { font-size: 14px; font-weight: 500; color: var(--label); display: flex; align-items: center; gap: 8px; }
+input {
+  height: 48px; padding: 0 14px; background: var(--card); border: 1px solid var(--line2); border-radius: 12px;
+  color: var(--title); font-size: 16px; font-family: inherit; width: 100%;
+}
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--p1); outline-offset: 2px; }
+input.big { height: 52px; font-size: 17px; padding: 0 16px; }
+input[aria-invalid="true"] { border-color: var(--bad-edge); }
+.error { font-size: 14px; color: var(--bad-text); min-height: 20px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px;
+  border: 1px solid var(--line2); border-radius: 12px; background: transparent; color: #E8E6E1;
+  font: 500 14px/1 Inter, system-ui, sans-serif; text-decoration: none; cursor: pointer;
+}
+.btn.primary { height: 52px; background: var(--p1); border-color: var(--p1); color: #1A0F06; font-size: 17px; font-weight: 600; width: 100%; }
+.btn.primary:disabled { opacity: .55; cursor: default; }
+.btn.danger { height: 48px; border-color: var(--bad-edge); color: var(--bad-text); font-size: 15px; font-weight: 600; width: 100%; }
+.btn.danger.solid { background: #B42323; border-color: #B42323; color: #fff; }
+.btn.icon { width: 44px; padding: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 36px; padding: 0 12px; background: #1C1C1F; border: 1px solid var(--line2); border-radius: 999px; color: var(--label); font: 13px Inter, system-ui, sans-serif; cursor: pointer; }
+.chip.on.p1 { background: #2A1C10; border-color: var(--p1); color: #F5C9A6; }
+.chip.on.p2 { background: #10192A; border-color: var(--p2); color: #C4D6F2; }
+.bar-head { display: flex; align-items: center; gap: 12px; }
+.bar-head h1 { font-size: 26px; }
+.danger-zone { margin-top: auto; border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.ok-msg { font-size: 14px; color: var(--ok-text); }
+.ok-msg:empty { display: none; }
+
+dialog {
+  background: var(--card); color: var(--text); border: 1px solid var(--bad-line); border-radius: 18px;
+  padding: 20px; width: min(360px, calc(100vw - 40px));
+}
+dialog::backdrop { background: rgba(0, 0, 0, .7); }
+dialog h2 { font-size: 18px; color: var(--title); margin-bottom: 8px; }
+dialog p { margin: 0 0 16px; font-size: 14px; line-height: 1.5; color: var(--soft); }
+dialog .row { display: flex; flex-direction: column; gap: 8px; }
+
+@media (max-width: 360px) { .temp { font-size: 36px; } .temp .u { font-size: 18px; } }
+.unit { color: var(--dim); }
+
+/* Clave de admin: se oculta con CSS en vez de type=password para que el llavero de iOS
+   no la confunda con la contraseña de la familia (ni la rellene ni la guarde). */
+input.secret { -webkit-text-security: disc; text-security: disc; }

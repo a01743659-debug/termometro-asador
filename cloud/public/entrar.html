@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="robots" content="noindex">
+<title>Entrar · Termómetro de asador</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="/estilo.css">
+<script src="/entrar.js" defer></script>
+</head>
+<body>
+<main class="screen login">
+  <div class="head">
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#E8833A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"/><path d="M12 9v6"/></svg>
+    <h1>Termómetro de asador</h1>
+    <p class="sub">La temperatura de la carne en vivo, desde donde estés.</p>
+  </div>
+  <form id="form" novalidate>
+    <label for="pass">Contraseña de la familia</label>
+    <input id="pass" class="big" type="password" autocomplete="current-password" required aria-describedby="err">
+    <div id="err" class="error" role="alert"></div>
+    <button id="go" class="btn primary" type="submit">Entrar</button>
+  </form>
+  <p class="note">Te quedas dentro 30 días en este teléfono. ¿No tienes la contraseña? Pídesela a José Ángel.</p>
+</main>
+</body>
+</html>
