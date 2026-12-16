@@ -10,6 +10,7 @@ from typing import Callable
 log = logging.getLogger("puente.nube")
 
 BATCH = 60
+USER_AGENT = "termometro-asador-puente/1"
 KEYCHAIN_SERVICE = "termometro-asador-ingest"
 
 
@@ -42,7 +43,12 @@ def make_post(url: str, token: str, timeout: float = 10) -> Callable[[list], Non
             url,
             # sent_at: la hora de la Mac al enviar; la nube corrige con ella un reloj desfasado.
             data=json.dumps({"sent_at": int(time.time() * 1000), "samples": samples}).encode(),
-            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                # Cloudflare bloquea "Python-urllib/x" con 403 (error 1010) antes de llegar al Worker.
+                "User-Agent": USER_AGENT,
+            },
             method="POST",
         )
         try:

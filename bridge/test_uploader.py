@@ -1,6 +1,7 @@
 import pytest
 
 from outbox import Outbox, sample
+import uploader
 from uploader import BATCH, RejectedBatch, flush
 
 
@@ -42,3 +43,23 @@ def test_flush_drops_a_rejected_batch_so_the_queue_keeps_moving(tmp_path):
 
     assert flush(box, reject) == 3
     assert len(box) == 0
+
+
+def test_post_does_not_use_pythons_default_user_agent(monkeypatch):
+    # Cloudflare responde 403 (error 1010) a "Python-urllib/x": el puente debe presentarse con su propio nombre.
+    import urllib.request
+    seen = {}
+
+    class Resp:
+        status = 200
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return b'{"ok":true}'
+
+    def fake_urlopen(req, timeout=None):
+        seen["ua"] = req.get_header("User-agent")
+        return Resp()
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    uploader.make_post("https://x.example/api/ingest", "t")([{"ts": 1}])
+    assert seen["ua"] and not seen["ua"].startswith("Python-urllib")
